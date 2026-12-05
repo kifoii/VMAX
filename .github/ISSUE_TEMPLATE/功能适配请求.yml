@@ -1,0 +1,97 @@
+name: 功能适配请求
+description: 希望模块支持新的应用或功能？请按要求提交适配申请
+title: "[适配申请] 应用名称 - 期望功能"
+labels: ["enhancement", "适配请求"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你对本项目的支持！为提高评估与开发效率，提交前请务必仔细阅读以下须知。
+
+  - type: checkboxes
+    id: pre-check
+    attributes:
+      label: 📋 提交前确认
+      description: 请勾选以下所有确认项，未按要求填写的 Issue 可能会被直接关闭。
+      options:
+        - label: 我已搜索过现有 Issue，确认该应用或功能尚未被他人提交过
+          required: true
+        - label: 我理解开发者精力有限，适配排期视实现难度与个人时间而定，不保证全部采纳
+          required: true
+        - label: 我已确认所提需求合理且符合本模块的定位（不涉及恶意破解或超出模块能力范围的要求）
+          required: true
+        - label: 我已知晓本模块不处理纯去广告类需求，相关需求请使用专门的去广告模块
+          required: true
+
+  - type: input
+    id: app-name
+    attributes:
+      label: 应用名称
+      description: 请输入目标应用的完整中文或英文名称
+      placeholder: 例如：哔哩哔哩 / Telegram
+    validations:
+      required: true
+
+  - type: input
+    id: app-pkg-version
+    attributes:
+      label: 应用包名与版本号
+      description: 可在系统应用详情或 MT 管理器中查看并复制
+      placeholder: 例如：tv.danmaku.bili (v8.20.0)
+    validations:
+      required: true
+
+  - type: input
+    id: app-category
+    attributes:
+      label: 应用类型 / 用途
+      description: 简要说明该应用的主要功能，方便快速了解上下文
+      placeholder: 例如：视频播放 / 效率工具 / 社交软件
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reinforcement
+    attributes:
+      label: 加固状态
+      description: 请使用 MT 管理器等工具检测 APK 是否加壳（这直接决定适配难度）
+      options:
+        - 未加固
+        - 360加固
+        - 腾讯乐固
+        - 梆梆加固
+        - 网易易盾
+        - 爱加密
+        - 其他加固（请在下方需求中注明）
+        - 不确定 / 不会查看
+    validations:
+      required: true
+
+  - type: textarea
+    id: feature-request
+    attributes:
+      label: 具体适配需求
+      description: 请清晰、具体地描述你希望实现的功能或修改点（切忌只写“求适配”三个字）
+      placeholder: |
+        1. 希望去除启动页的倒计时等待
+        2. 希望解除某些界面的复制/截图限制
+    validations:
+      required: true
+
+  - type: textarea
+    id: app-download
+    attributes:
+      label: 安装包下载链接
+      description: 请提供该应用对应版本的官方下载链接、网盘链接，或直接将 APK 拖拽至此上传（注意 GitHub 附件大小限制）
+      placeholder: 例如：https://... 或直接拖入 APK 文件
+    validations:
+      required: true
+
+  - type: input
+    id: dex-unpack
+    attributes:
+      label: 脱壳文件链接（若应用已加固，强烈建议提供）
+      description: 若上方选择了“已加固”，可提前通过在线脱壳平台处理并粘贴结果链接，能大幅加快适配速度（未加固可留空）
+      placeholder: 例如：https://56.al/file.php?hash=...
+    validations:
+      required: false
