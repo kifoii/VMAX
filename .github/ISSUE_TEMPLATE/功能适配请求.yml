@@ -1,33 +1,39 @@
 name: 功能适配请求
-description: 希望模块支持新的应用或功能？请按要求提交适配申请
+description: 希望模块支持新的应用，或为已支持的应用新增功能？请按本模板提交适配申请
 title: "[适配申请] 应用名称 - 期望功能"
 labels: ["enhancement", "适配请求"]
 body:
   - type: markdown
     attributes:
       value: |
-        感谢你对本项目的支持！为提高评估与开发效率，提交前请务必仔细阅读以下须知。
+        感谢支持！本模板用于**申请新的应用适配**或**新增功能**。
+        提交前请先浏览 [README](https://github.com/kifoii/VMAX#readme) 与 [已有 Issue](https://github.com/kifoii/VMAX/issues?q=is%3Aissue)，避免重复提交。
+
+        以下三点直接决定这份申请能否被评估：
+        1. **加固状态** —— 加壳应用需先脱壳才能定位逻辑；未加固的应用通常能快速给出结论。
+        2. **触发路径** —— 写清「在哪个界面、做什么操作、出现什么现象」。只写「求适配」无法定位 hook 点，等同于无法评估。
+        3. **对应版本的安装包** —— 版本对不上的包无法复现，请精确到 Build 号。
 
   - type: checkboxes
     id: pre-check
     attributes:
       label: 📋 提交前确认
-      description: 请勾选以下所有确认项，未按要求填写的 Issue 可能会被直接关闭。
+      description: 请逐项勾选。未按要求填写的 Issue 可能被直接关闭。
       options:
-        - label: 我已搜索过现有 Issue，确认该应用或功能尚未被他人提交过
+        - label: 我已搜索过 [现有 Issue](https://github.com/kifoii/VMAX/issues?q=is%3Aissue)，确认该需求尚未被提交
           required: true
-        - label: 我理解开发者精力有限，适配排期视实现难度与个人时间而定，不保证全部采纳
+        - label: 我理解开发者精力有限，适配排期取决于实现难度与可用时间，不保证全部采纳
           required: true
-        - label: 我已确认所提需求合理且符合本模块的定位（不涉及恶意破解或超出模块能力范围的要求）
+        - label: 我确认所提需求在模块定位范围内（不涉及破解付费内容、绕过授权验证等）
           required: true
-        - label: 我已知晓本模块不处理纯去广告类需求，相关需求请使用专门的去广告模块
+        - label: 我已知晓本模块不处理纯去广告类需求，此类需求请使用专门的去广告模块
           required: true
 
   - type: input
     id: app-name
     attributes:
       label: 应用名称
-      description: 请输入目标应用的完整中文或英文名称
+      description: 目标应用的完整中文或英文名称
       placeholder: 例如：哔哩哔哩 / Telegram
     validations:
       required: true
@@ -36,17 +42,41 @@ body:
     id: app-pkg-version
     attributes:
       label: 应用包名与版本号
-      description: 可在系统应用详情或 MT 管理器中查看并复制
-      placeholder: 例如：tv.danmaku.bili (v8.20.0)
+      description: 在系统「应用详情」或 MT 管理器中查看并复制。请精确到 Build / versionCode，不要只写「最新版」
+      placeholder: 例如：tv.danmaku.bili (8.20.0, versionCode 8200000)
     validations:
       required: true
 
-  - type: input
+  - type: dropdown
+    id: android-version
+    attributes:
+      label: 目标运行环境（Android 版本）
+      description: 同一应用在不同 Android 版本上的 hook 点可能完全不同，请选择你实际使用的系统版本
+      options:
+        - Android 10 及以下
+        - Android 11
+        - Android 12 / 12L
+        - Android 13
+        - Android 14
+        - Android 15
+        - Android 16 及以上
+    validations:
+      required: true
+
+  - type: dropdown
     id: app-category
     attributes:
-      label: 应用类型 / 用途
-      description: 简要说明该应用的主要功能，方便快速了解上下文
-      placeholder: 例如：视频播放 / 效率工具 / 社交软件
+      label: 应用类型
+      description: 用于归类与优先级判断
+      options:
+        - 影音播放
+        - 社交 / 通讯
+        - 阅读 / 漫画 / 小说
+        - 网盘 / 下载
+        - 效率 / 工具
+        - 系统 / 桌面 / 输入法
+        - 游戏
+        - 其他
     validations:
       required: true
 
@@ -54,16 +84,16 @@ body:
     id: reinforcement
     attributes:
       label: 加固状态
-      description: 请使用 MT 管理器等工具检测 APK 是否加壳（这直接决定适配难度）
+      description: 用 MT 管理器打开 APK，若 AndroidManifest.xml 中出现大量异常类名、或直接提示已加壳，即为加固。此项直接决定适配难度
       options:
         - 未加固
-        - 360加固
+        - 360 加固
         - 腾讯乐固
         - 梆梆加固
         - 网易易盾
         - 爱加密
-        - 其他加固（请在下方需求中注明）
-        - 不确定 / 不会查看
+        - 娜迦 / 其他商业加固（请在下方需求中注明）
+        - 不确定 / 不会检测
     validations:
       required: true
 
@@ -71,27 +101,79 @@ body:
     id: feature-request
     attributes:
       label: 具体适配需求
-      description: 请清晰、具体地描述你希望实现的功能或修改点（切忌只写“求适配”三个字）
+      description: 逐条列出期望实现的效果，一条一行。请描述「现象」而不是「方案」——不要写「hook XX 类」，要写「进入详情页会弹出广告」
       placeholder: |
-        1. 希望去除启动页的倒计时等待
-        2. 希望解除某些界面的复制/截图限制
+        1. 冷启动时的 3 秒启动页倒计时，希望直接跳过
+        2. 详情页禁止长按复制，希望解除该限制
+        3. 首页信息流中的「推荐」标签页，希望默认隐藏
+    validations:
+      required: true
+
+  - type: textarea
+    id: entry-point
+    attributes:
+      label: 触发路径 / 界面位置
+      description: 请写清每个需求对应的界面与操作路径，这是定位 hook 点的关键。多条需求请对应编号说明
+      placeholder: |
+        需求 1：冷启动应用 → 首屏 Splash
+        需求 2：任意视频 → 详情页 → 长按标题
+        需求 3：首页 → 顶部 Tab 栏
     validations:
       required: true
 
   - type: textarea
     id: app-download
     attributes:
-      label: 安装包下载链接
-      description: 请提供该应用对应版本的官方下载链接、网盘链接，或直接将 APK 拖拽至此上传（注意 GitHub 附件大小限制）
-      placeholder: 例如：https://... 或直接拖入 APK 文件
+      label: 安装包
+      description: |
+        以下方式三选一即可：
+        - 直接把 APK 拖拽到本输入框上传（单文件需小于 25 MB，超出请改用网盘）
+        - 官方渠道的**该版本**直链（应用商店链接若会滚动到最新版，请改用 APKPure / APKMirror 的固定版本页）
+        - 网盘链接 + 提取码
+      placeholder: |
+        https://...
+        提取码：xxxx
     validations:
       required: true
 
   - type: input
     id: dex-unpack
     attributes:
-      label: 脱壳文件链接（若应用已加固，强烈建议提供）
-      description: 若上方选择了“已加固”，可提前通过在线脱壳平台处理并粘贴结果链接，能大幅加快适配速度（未加固可留空）
-      placeholder: 例如：https://56.al/file.php?hash=...
+      label: 脱壳产物链接（已加固时强烈建议填写）
+      description: 若上方选择了加固，可先自行脱壳并附上结果。不填也能受理，但会显著延长评估时间
+      placeholder: 例如：网盘链接，或 https://56.al/file.php?hash=...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: test-support
+    attributes:
+      label: 你能否协助测试
+      description: 适配过程通常需要多轮验证，能配合测试的申请会被优先处理
+      options:
+        - 可以，设备已 root / 已装 LSPosed，能随时装测试包并回传日志
+        - 可以测试，但只能提供截图，不方便抓日志
+        - 只能提交需求，无法参与测试
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 你的使用频率
+      description: 仅用于排期参考，不构成承诺
+      options:
+        - 每天使用，影响较大
+        - 每周使用数次
+        - 偶尔使用
+    validations:
+      required: false
+
+  - type: input
+    id: alternatives
+    attributes:
+      label: 已有的替代方案
+      description: 若其他模块 / 工具已实现类似效果，请注明，便于参考思路或规避冲突
+      placeholder: 例如：XX 模块的「去除启动广告」，但与本模块冲突
     validations:
       required: false
