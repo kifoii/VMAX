@@ -42,22 +42,6 @@ body:
       required: true
 
   - type: dropdown
-    id: android-version
-    attributes:
-      label: 目标运行环境（Android 版本）
-      description: 同一应用在不同 Android 版本上的 hook 点可能完全不同，请选择你实际使用的系统版本
-      options:
-        - Android 10 及以下
-        - Android 11
-        - Android 12 / 12L
-        - Android 13
-        - Android 14
-        - Android 15
-        - Android 16 及以上
-    validations:
-      required: true
-
-  - type: dropdown
     id: app-category
     attributes:
       label: 应用类型
