@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 使用文档与常见问题
+    url: https://github.com/kifoii/VMAX#readme
+    about: 安装、激活、作用域配置等基础问题请先查阅文档
+  - name: 📦 下载最新版本
+    url: https://github.com/kifoii/VMAX/releases/latest
+    about: 反馈 Bug 前请先确认使用的是最新版本
