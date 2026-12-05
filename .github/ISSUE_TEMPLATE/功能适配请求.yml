@@ -8,12 +8,6 @@ body:
       value: |
         感谢支持！本模板用于**申请新的应用适配**或**新增功能**。
         提交前请先浏览 [README](https://github.com/kifoii/VMAX#readme) 与 [已有 Issue](https://github.com/kifoii/VMAX/issues?q=is%3Aissue)，避免重复提交。
-
-        以下三点直接决定这份申请能否被评估：
-        1. **加固状态** —— 加壳应用需先脱壳才能定位逻辑；未加固的应用通常能快速给出结论。
-        2. **触发路径** —— 写清「在哪个界面、做什么操作、出现什么现象」。只写「求适配」无法定位 hook 点，等同于无法评估。
-        3. **对应版本的安装包** —— 版本对不上的包无法复现，请精确到 Build 号。
-
   - type: checkboxes
     id: pre-check
     attributes:
@@ -75,7 +69,7 @@ body:
         - 网盘 / 下载
         - 效率 / 工具
         - 系统 / 桌面 / 输入法
-        - 游戏
+        - 游戏（不做）
         - 其他
     validations:
       required: true
@@ -127,7 +121,7 @@ body:
       label: 安装包
       description: |
         以下方式三选一即可：
-        - 直接把 APK 拖拽到本输入框上传（单文件需小于 25 MB，超出请改用网盘）
+        - 直接把 APK 拖拽到本输入框上传
         - 官方渠道的**该版本**直链（应用商店链接若会滚动到最新版，请改用 APKPure / APKMirror 的固定版本页）
         - 网盘链接 + 提取码
       placeholder: |
@@ -141,7 +135,7 @@ body:
     attributes:
       label: 脱壳产物链接（已加固时强烈建议填写）
       description: 若上方选择了加固，可先自行脱壳并附上结果。不填也能受理，但会显著延长评估时间
-      placeholder: 例如：网盘链接，或 https://56.al/file.php?hash=...
+      placeholder: 例如：网盘链接
     validations:
       required: false
 
